@@ -849,6 +849,10 @@ public:
         [preferences setValue:@(true) forKey:@"DOMPasteAllowed"];
         [preferences setValue:@(true) forKey:@"javaScriptCanAccessClipboard"];
 
+        // Enable Web Audio API and Tone.js playback in WKWebView
+        [config.get() setAllowsInlineMediaPlayback:YES];
+        [config.get() setMediaTypesRequiringUserActionForPlayback:WKAudiovisualMediaTypeNone];
+
         static WebViewDelegateClass cls;
         webViewDelegate.reset ([cls.createInstance() init]);
         WebViewDelegateClass::setConnector (webViewDelegate.get(), &delegateConnector);
